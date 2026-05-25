@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - MindPulse Student Stress Monitoring</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Dashboard Stylesheet -->
+    <link rel="stylesheet" href="dash.css">
+
+    <script>
+  // Apply saved theme immediately to prevent flash on load
+  (function () {
+    const t = localStorage.getItem('mindpulse_theme_preset');
+    if (t) document.body.classList.add(t);
+  })();
+</script>
+
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <!-- Logo -->
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <span class="logo-text">Mind<strong>Pulse</strong></span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- User Profile -->
+        <div class="user-profile">
+            <div class="user-avatar">
+                <i class="fas fa-user"></i>
+                <span class="status-indicator"></span>
+            </div>
+            <div class="user-info">
+                <h4 class="user-name" id="userName">Loading...</h4>
+                <p class="user-email" id="userEmail">user@example.com</p>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+            <ul class="nav-list">
+                <li class="nav-item active" data-page="overview">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        <span class="nav-text">Overview</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-page="assessment">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-clipboard-check"></i>
+                        <span class="nav-text">Assessment</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-page="mood">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-smile"></i>
+                        <span class="nav-text">Mood Tracker</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-page="sleep">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-bed"></i>
+                        <span class="nav-text">Sleep Analysis</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-page="breathing">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-wind"></i>
+                        <span class="nav-text">Breathing Exercise</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-page="analytics">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="nav-text">Analytics</span>
+                    </a>
+                </li>
+                <li class="nav-item" data-page="recommendations">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-lightbulb"></i>
+                        <span class="nav-text">AI Insights</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-divider"></div>
+
+            <ul class="nav-list">
+                <li class="nav-item" data-page="settings">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-cog"></i>
+                        <span class="nav-text">Settings</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span class="nav-text">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+            <div class="theme-toggle">
+                <button class="theme-btn" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                    <span class="nav-text">Dark Mode</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title" id="pageTitle">Dashboard Overview</h1>
+            </div>
+
+            <div class="topbar-right">
+                <!-- Search -->
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search...">
+                </div>
+
+                <!-- Notifications -->
+                <div class="notification-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+
+                <!-- User Menu -->
+                <div class="user-menu" id="userMenu">
+                    <img src="https://ui-avatars.com/api/?name=User&background=00d9ff&color=fff" alt="User" class="user-avatar-small">
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content Container -->
+        <div class="content-container">
+            
+            <!-- OVERVIEW PAGE -->
+            <div class="page-content active" id="overviewPage">
+                <!-- Welcome Banner -->
+                <div class="welcome-banner">
+                    <div class="banner-content">
+                        <h2>Welcome back, <span id="welcomeName">User</span>! 👋</h2>
+                        <p>Here's your mental wellness summary for today</p>
+                    </div>
+                    <div class="banner-action">
+                        <button class="btn btn-primary" id="startAssessmentBtn">
+                            <i class="fas fa-clipboard-check"></i>
+                            Start Daily Assessment
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <!-- Stress Level Card -->
+                    <div class="stat-card stress-card">
+                        <div class="stat-header">
+                            <div class="stat-icon stress-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="stat-trend up">
+                                <i class="fas fa-arrow-down"></i>
+                                <span>12%</span>
+                            </div>
+                        </div>
+                        <div class="stat-body">
+                            <h3 class="stat-value" id="stressValue">42</h3>
+                            <p class="stat-label">Stress Level</p>
+                            <div class="stat-bar">
+                                <div class="stat-bar-fill" id="stressBar" style="width: 42%"></div>
+                            </div>
+                            <p class="stat-status low">Low Risk</p>
+                        </div>
+                    </div>
+
+                    <!-- Mood Score Card -->
+                    <div class="stat-card mood-card">
+                        <div class="stat-header">
+                            <div class="stat-icon mood-icon">
+                                <i class="fas fa-smile"></i>
+                            </div>
+                            <div class="stat-trend down">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>8%</span>
+                            </div>
+                        </div>
+                        <div class="stat-body">
+                            <h3 class="stat-value" id="moodValue">78</h3>
+                            <p class="stat-label">Mood Score</p>
+                            <div class="stat-bar">
+                                <div class="stat-bar-fill mood-fill" id="moodBar" style="width: 78%"></div>
+                            </div>
+                            <p class="stat-status good">Good Mood</p>
+                        </div>
+                    </div>
+
+                    <!-- Sleep Quality Card -->
+                    <div class="stat-card sleep-card">
+                        <div class="stat-header">
+                            <div class="stat-icon sleep-icon">
+                                <i class="fas fa-bed"></i>
+                            </div>
+                            <div class="stat-trend neutral">
+                                <i class="fas fa-minus"></i>
+                                <span>0%</span>
+                            </div>
+                        </div>
+                        <div class="stat-body">
+                            <h3 class="stat-value" id="sleepValue">7.2h</h3>
+                            <p class="stat-label">Avg Sleep</p>
+                            <div class="stat-bar">
+                                <div class="stat-bar-fill sleep-fill" id="sleepBar" style="width: 72%"></div>
+                            </div>
+                            <p class="stat-status good">Healthy</p>
+                        </div>
+                    </div>
+
+                    <!-- Focus Score Card -->
+                    <div class="stat-card focus-card">
+                        <div class="stat-header">
+                            <div class="stat-icon focus-icon">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <div class="stat-trend down">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>15%</span>
+                            </div>
+                        </div>
+                        <div class="stat-body">
+                            <h3 class="stat-value" id="focusValue">85</h3>
+                            <p class="stat-label">Focus Score</p>
+                            <div class="stat-bar">
+                                <div class="stat-bar-fill focus-fill" id="focusBar" style="width: 85%"></div>
+                            </div>
+                            <p class="stat-status excellent">Excellent</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="charts-row">
+                    <!-- Weekly Stress Chart -->
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-chart-line"></i>
+                                Weekly Stress Trend
+                            </h3>
+                            <div class="card-actions">
+                                <button class="btn-icon">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="weeklyStressChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Mood Distribution -->
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-chart-pie"></i>
+                                Mood Distribution
+                            </h3>
+                            <div class="card-actions">
+                                <button class="btn-icon">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="moodPieChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity & Recommendations -->
+                <div class="bottom-row">
+                    <!-- Recent Activity -->
+                    <div class="activity-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-history"></i>
+                                Recent Activity
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="activity-list" id="activityList">
+                                <!-- Activities populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Recommendations -->
+                    <div class="recommendations-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-robot"></i>
+                                AI Recommendations
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="recommendations-list" id="recommendationsList">
+                                <!-- Recommendations populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ASSESSMENT PAGE -->
+            <div class="page-content" id="assessmentPage">
+                <div class="assessment-container">
+                    <div class="assessment-header">
+                        <h2>Daily Stress Assessment</h2>
+                        <p>Answer the following questions to help us understand your current mental state</p>
+                    </div>
+
+                    <form class="assessment-form" id="assessmentForm">
+                        <!-- Question 1 -->
+                        <div class="question-card">
+                            <label class="question-label">
+                                <span class="question-number">1.</span>
+                                How stressed do you feel right now?
+                            </label>
+                            <div class="slider-container">
+                                <input type="range" class="slider" id="q1" min="0" max="10" value="5">
+                                <div class="slider-labels">
+                                    <span>Not at all</span>
+                                    <span class="slider-value" id="q1Value">5</span>
+                                    <span>Extremely</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question 2 -->
+                        <div class="question-card">
+                            <label class="question-label">
+                                <span class="question-number">2.</span>
+                                How many hours did you sleep last night?
+                            </label>
+                            <div class="slider-container">
+                                <input type="range" class="slider" id="q2" min="0" max="12" value="7" step="0.5">
+                                <div class="slider-labels">
+                                    <span>0 hrs</span>
+                                    <span class="slider-value" id="q2Value">7</span>
+                                    <span>12 hrs</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question 3 -->
+                        <div class="question-card">
+                            <label class="question-label">
+                                <span class="question-number">3.</span>
+                                How would you rate your mood today?
+                            </label>
+                            <div class="mood-options">
+                                <label class="mood-option">
+                                    <input type="radio" name="mood" value="1">
+                                    <div class="mood-emoji">😢</div>
+                                    <span>Very Bad</span>
+                                </label>
+                                <label class="mood-option">
+                                    <input type="radio" name="mood" value="2">
+                                    <div class="mood-emoji">😕</div>
+                                    <span>Bad</span>
+                                </label>
+                                <label class="mood-option">
+                                    <input type="radio" name="mood" value="3" checked>
+                                    <div class="mood-emoji">😐</div>
+                                    <span>Neutral</span>
+                                </label>
+                                <label class="mood-option">
+                                    <input type="radio" name="mood" value="4">
+                                    <div class="mood-emoji">😊</div>
+                                    <span>Good</span>
+                                </label>
+                                <label class="mood-option">
+                                    <input type="radio" name="mood" value="5">
+                                    <div class="mood-emoji">😄</div>
+                                    <span>Excellent</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Question 4 -->
+                        <div class="question-card">
+                            <label class="question-label">
+                                <span class="question-number">4.</span>
+                                How many assignments/exams do you have coming up?
+                            </label>
+                            <div class="slider-container">
+                                <input type="range" class="slider" id="q4" min="0" max="10" value="3">
+                                <div class="slider-labels">
+                                    <span>None</span>
+                                    <span class="slider-value" id="q4Value">3</span>
+                                    <span>10+</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question 5 -->
+                        <div class="question-card">
+                            <label class="question-label">
+                                <span class="question-number">5.</span>
+                                How would you rate your energy level?
+                            </label>
+                            <div class="slider-container">
+                                <input type="range" class="slider" id="q5" min="0" max="10" value="6">
+                                <div class="slider-labels">
+                                    <span>Exhausted</span>
+                                    <span class="slider-value" id="q5Value">6</span>
+                                    <span>Energized</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question 6 -->
+                        <div class="question-card">
+                            <label class="question-label">
+                                <span class="question-number">6.</span>
+                                Did you exercise today?
+                            </label>
+                            <div class="radio-options">
+                                <label class="radio-option">
+                                    <input type="radio" name="exercise" value="yes">
+                                    <span class="radio-custom"></span>
+                                    <span>Yes</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="exercise" value="no" checked>
+                                    <span class="radio-custom"></span>
+                                    <span>No</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Question 7 -->
+                        <div class="question-card">
+                            <label class="question-label">
+                                <span class="question-number">7.</span>
+                                How focused were you during study/work today?
+                            </label>
+                            <div class="slider-container">
+                                <input type="range" class="slider" id="q7" min="0" max="10" value="7">
+                                <div class="slider-labels">
+                                    <span>Distracted</span>
+                                    <span class="slider-value" id="q7Value">7</span>
+                                    <span>Very Focused</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-large">
+                                <i class="fas fa-check"></i>
+                                Submit Assessment
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Result Display (Hidden Initially) -->
+                    <div class="assessment-result" id="assessmentResult" style="display: none;">
+                        <div class="result-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3>Assessment Complete!</h3>
+                        <p>Your stress score has been calculated</p>
+                        <div class="result-score">
+                            <div class="score-circle">
+                                <canvas id="resultChart"></canvas>
+                                <div class="score-text">
+                                    <span class="score-number" id="resultScore">42</span>
+                                    <span class="score-label">/100</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="result-message" id="resultMessage">Your stress level is currently low. Keep maintaining your healthy habits!</p>
+                        <button class="btn btn-secondary" id="viewDetailsBtn">
+                            <i class="fas fa-chart-line"></i>
+                            View Detailed Analytics
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MOOD TRACKER PAGE -->
+            <div class="page-content" id="moodPage">
+                <div class="mood-tracker-container">
+                    <div class="page-header">
+                        <h2>Mood Tracker</h2>
+                        <p>Track your daily emotions and see patterns over time</p>
+                    </div>
+
+                    <!-- Mood Entry -->
+                    <div class="mood-entry-card">
+                        <h3>How are you feeling today?</h3>
+                        <div class="mood-selector">
+                            <button class="mood-btn" data-mood="very-bad">
+                                <span class="mood-emoji-large">😢</span>
+                                <span>Very Bad</span>
+                            </button>
+                            <button class="mood-btn" data-mood="bad">
+                                <span class="mood-emoji-large">😕</span>
+                                <span>Bad</span>
+                            </button>
+                            <button class="mood-btn" data-mood="okay">
+                                <span class="mood-emoji-large">😐</span>
+                                <span>Okay</span>
+                            </button>
+                            <button class="mood-btn" data-mood="good">
+                                <span class="mood-emoji-large">😊</span>
+                                <span>Good</span>
+                            </button>
+                            <button class="mood-btn" data-mood="excellent">
+                                <span class="mood-emoji-large">😄</span>
+                                <span>Excellent</span>
+                            </button>
+                        </div>
+                        <div class="mood-note">
+                            <label>Add a note (optional):</label>
+                            <textarea id="moodNote" placeholder="What's on your mind?"></textarea>
+                        </div>
+                        <button class="btn btn-primary" id="saveMoodBtn">
+                            <i class="fas fa-save"></i>
+                            Save Mood Entry
+                        </button>
+                    </div>
+
+                    <!-- Mood Calendar -->
+                    <div class="mood-calendar-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-calendar"></i>
+                                Mood Calendar
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="moodCalendarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLEEP ANALYSIS PAGE -->
+            <div class="page-content" id="sleepPage">
+                <div class="sleep-container">
+                    <div class="page-header">
+                        <h2>Sleep Analysis</h2>
+                        <p>Monitor your sleep patterns and improve sleep quality</p>
+                    </div>
+
+                    <!-- Sleep Entry Form -->
+                    <div class="sleep-entry-card">
+                        <h3>Log Your Sleep</h3>
+                        <form id="sleepForm" class="sleep-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="sleepDate">Date</label>
+                                    <input type="date" id="sleepDate" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="bedTime">Bedtime</label>
+                                    <input type="time" id="bedTime" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="wakeTime">Wake Time</label>
+                                    <input type="time" id="wakeTime" class="form-control" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="sleepDuration">Sleep Duration (hours)</label>
+                                    <input type="number" id="sleepDuration" class="form-control" min="0" max="24" step="0.5" placeholder="e.g., 7.5">
+                                </div>
+                                <div class="form-group">
+                                    <label for="sleepQuality">Sleep Quality</label>
+                                    <select id="sleepQuality" class="form-control">
+                                        <option value="">Select Quality</option>
+                                        <option value="1">Very Poor</option>
+                                        <option value="2">Poor</option>
+                                        <option value="3">Fair</option>
+                                        <option value="4">Good</option>
+                                        <option value="5">Excellent</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="sleepNotes">Notes (optional)</label>
+                                <textarea id="sleepNotes" class="form-control" placeholder="Any observations about your sleep..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i>
+                                Save Sleep Entry
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Sleep Insights Panel -->
+                    <div class="sleep-insights-panel">
+                        <div class="sleep-insights-header">
+                            <div class="sleep-moon-visual">
+                                <div class="moon-ring moon-ring-1"></div>
+                                <div class="moon-ring moon-ring-2"></div>
+                                <div class="moon-ring moon-ring-3"></div>
+                                <div class="moon-core"><i class="fas fa-moon"></i></div>
+                            </div>
+                            <h3>Sleep Intelligence</h3>
+                            <p>Science-backed tips for better rest</p>
+                        </div>
+                        <div class="sleep-tips-list">
+                            <div class="sleep-tip-item">
+                                <div class="tip-icon-wrap"><i class="fas fa-temperature-low"></i></div>
+                                <div class="tip-content">
+                                    <h4>Cool Your Room</h4>
+                                    <p>Ideal sleep temperature is 18-20°C. A cooler room signals your body it is time to sleep.</p>
+                                </div>
+                            </div>
+                            <div class="sleep-tip-item">
+                                <div class="tip-icon-wrap"><i class="fas fa-mobile-alt"></i></div>
+                                <div class="tip-content">
+                                    <h4>Screen-Free Hour</h4>
+                                    <p>Avoid blue light 1 hour before bed. Blue light suppresses melatonin by up to 50%.</p>
+                                </div>
+                            </div>
+                            <div class="sleep-tip-item">
+                                <div class="tip-icon-wrap"><i class="fas fa-clock"></i></div>
+                                <div class="tip-content">
+                                    <h4>Consistent Schedule</h4>
+                                    <p>Sleep and wake at the same time daily — even weekends — to regulate your body clock.</p>
+                                </div>
+                            </div>
+                            <div class="sleep-tip-item">
+                                <div class="tip-icon-wrap"><i class="fas fa-coffee"></i></div>
+                                <div class="tip-content">
+                                    <h4>Caffeine Cutoff</h4>
+                                    <p>Stop caffeine by 2 PM. Caffeine has a 6-hour half-life and delays sleep onset significantly.</p>
+                                </div>
+                            </div>
+                            <div class="sleep-tip-item">
+                                <div class="tip-icon-wrap"><i class="fas fa-wind"></i></div>
+                                <div class="tip-content">
+                                    <h4>4-7-8 Breathing</h4>
+                                    <p>Inhale 4s, hold 7s, exhale 8s. Activates the parasympathetic system for faster sleep onset.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sleep-quality-legend">
+                            <p class="legend-title">Sleep Quality Guide</p>
+                            <div class="legend-row"><span class="legend-dot dot-excellent"></span><span>7-9 hrs — Optimal</span></div>
+                            <div class="legend-row"><span class="legend-dot dot-good"></span><span>6-7 hrs — Adequate</span></div>
+                            <div class="legend-row"><span class="legend-dot dot-fair"></span><span>5-6 hrs — Fair</span></div>
+                            <div class="legend-row"><span class="legend-dot dot-poor"></span><span>&lt;5 hrs — Insufficient</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Sleep Stats -->
+                    <div class="sleep-stats-grid">
+                        <div class="sleep-stat-card">
+                            <div class="sleep-stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <h4>Avg Duration</h4>
+                            <p class="sleep-stat-value" id="avgDuration">7.2 hrs</p>
+                        </div>
+                        <div class="sleep-stat-card">
+                            <div class="sleep-stat-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h4>Quality Score</h4>
+                            <p class="sleep-stat-value" id="qualityScore">78/100</p>
+                        </div>
+                        <div class="sleep-stat-card">
+                            <div class="sleep-stat-icon">
+                                <i class="fas fa-moon"></i>
+                            </div>
+                            <h4>Bedtime</h4>
+                            <p class="sleep-stat-value" id="avgBedtime">11:30 PM</p>
+                        </div>
+                        <div class="sleep-stat-card">
+                            <div class="sleep-stat-icon">
+                                <i class="fas fa-sun"></i>
+                            </div>
+                            <h4>Wake Time</h4>
+                            <p class="sleep-stat-value" id="avgWakeTime">6:45 AM</p>
+                        </div>
+                    </div>
+
+                    <!-- Sleep Chart -->
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-chart-bar"></i>
+                                Weekly Sleep Pattern
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="sleepChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BREATHING EXERCISE PAGE -->
+            <div class="page-content" id="breathingPage">
+                <div class="breathing-container">
+                    <div class="page-header">
+                        <h2>Breathing Exercises</h2>
+                        <p>Scientifically proven techniques to reduce stress and anxiety</p>
+                    </div>
+
+                    <!-- Breathing Technique Selector -->
+                    <div class="technique-selector">
+                        <button class="technique-card active" data-technique="box">
+                            <div class="technique-icon">
+                                <i class="fas fa-square"></i>
+                            </div>
+                            <h3>Box Breathing</h3>
+                            <p>4-4-4-4 pattern</p>
+                            <span class="difficulty easy">Beginner</span>
+                        </button>
+
+                        <button class="technique-card" data-technique="478">
+                            <div class="technique-icon">
+                                <i class="fas fa-bed"></i>
+                            </div>
+                            <h3>4-7-8 Technique</h3>
+                            <p>Sleep & relaxation</p>
+                            <span class="difficulty medium">Intermediate</span>
+                        </button>
+
+                        <button class="technique-card" data-technique="coherent">
+                            <div class="technique-icon">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <h3>Coherent Breathing</h3>
+                            <p>5-5 pattern</p>
+                            <span class="difficulty easy">Beginner</span>
+                        </button>
+
+                        <button class="technique-card" data-technique="deep">
+                            <div class="technique-icon">
+                                <i class="fas fa-wind"></i>
+                            </div>
+                            <h3>Deep Breathing</h3>
+                            <p>Slow & deep</p>
+                            <span class="difficulty easy">Beginner</span>
+                        </button>
+
+                        <button class="technique-card" data-technique="alternate">
+                            <div class="technique-icon">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <h3>Alternate Nostril</h3>
+                            <p>Advanced yoga</p>
+                            <span class="difficulty hard">Advanced</span>
+                        </button>
+
+                        <button class="technique-card" data-technique="wim">
+                            <div class="technique-icon">
+                                <i class="fas fa-snowflake"></i>
+                            </div>
+                            <h3>Wim Hof Method</h3>
+                            <p>Energy boost</p>
+                            <span class="difficulty hard">Advanced</span>
+                        </button>
+                    </div>
+
+                    <!-- Main Breathing Exercise Area -->
+                    <div class="breathing-exercise-area">
+                        <div class="breathing-main-card">
+                            <!-- Technique Info -->
+                            <div class="technique-info" id="techniqueInfo">
+                                <h2 id="techniqueName">Box Breathing</h2>
+                                <p id="techniqueDescription">Also known as square breathing, this technique is used by Navy SEALs to stay calm under pressure. Breathe in for 4 counts, hold for 4, exhale for 4, hold for 4.</p>
+                                <div class="technique-benefits">
+                                    <h4>Benefits:</h4>
+                                    <ul id="techniqueBenefits">
+                                        <li>Reduces stress and anxiety</li>
+                                        <li>Improves focus and concentration</li>
+                                        <li>Lowers blood pressure</li>
+                                        <li>Promotes better sleep</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Breathing Visualization -->
+                            <div class="breathing-visualization">
+                                <div class="breath-circle-container">
+                                    <svg class="breath-circle-svg" viewBox="0 0 200 200">
+                                        <defs>
+                                            <linearGradient id="breathGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" style="stop-color:#00d9ff;stop-opacity:1" />
+                                                <stop offset="100%" style="stop-color:#7c3aed;stop-opacity:1" />
+                                            </linearGradient>
+                                        </defs>
+                                        <circle class="breath-circle-bg" cx="100" cy="100" r="80" />
+                                        <circle class="breath-circle-main" id="breathCircle" cx="100" cy="100" r="60" />
+                                    </svg>
+                                    
+                                    <div class="breath-text-overlay">
+                                        <div class="breath-phase-text" id="breathPhase">Ready</div>
+                                        <div class="breath-count-text" id="breathCount">0</div>
+                                    </div>
+                                </div>
+
+                                <!-- Breathing Instructions -->
+                                <div class="breathing-instructions" id="breathingInstructions">
+                                    <p class="instruction-text">Click "Start" to begin your breathing exercise</p>
+                                </div>
+                            </div>
+
+                            <!-- Controls -->
+                            <div class="breathing-controls">
+                                <button class="breath-control-btn start-btn" id="startBreathingBtn">
+                                    <i class="fas fa-play"></i>
+                                    <span>Start Exercise</span>
+                                </button>
+                                <button class="breath-control-btn pause-btn hidden" id="pauseBreathingBtn">
+                                    <i class="fas fa-pause"></i>
+                                    <span>Pause</span>
+                                </button>
+                                <button class="breath-control-btn reset-btn" id="resetBreathingBtn">
+                                    <i class="fas fa-redo"></i>
+                                    <span>Reset</span>
+                                </button>
+                            </div>
+
+                            <!-- Session Settings -->
+                            <div class="session-settings">
+                                <div class="setting-group">
+                                    <label for="sessionDuration">Session Duration</label>
+                                    <select id="sessionDuration" class="setting-select">
+                                        <option value="1">1 minute</option>
+                                        <option value="2">2 minutes</option>
+                                        <option value="3" selected>3 minutes</option>
+                                        <option value="5">5 minutes</option>
+                                        <option value="10">10 minutes</option>
+                                    </select>
+                                </div>
+
+                                <div class="setting-group">
+                                    <label>
+                                        <input type="checkbox" id="soundToggle" checked>
+                                        <span>Sound Guidance</span>
+                                    </label>
+                                </div>
+
+                                <div class="setting-group">
+                                    <label>
+                                        <input type="checkbox" id="hapticToggle">
+                                        <span>Haptic Feedback</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Progress Tracker -->
+                            <div class="breathing-progress">
+                                <div class="progress-info">
+                                    <span class="progress-label">Progress</span>
+                                    <span class="progress-time" id="progressTime">0:00 / 3:00</span>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar-fill" id="breathingProgressBar"></div>
+                                </div>
+                                <div class="cycles-info">
+                                    <span>Cycles Completed: <strong id="cyclesCompleted">0</strong></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Side Stats Panel -->
+                        <div class="breathing-stats-panel">
+                            <h3>Your Breathing Stats</h3>
+                            
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <i class="fas fa-fire"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <span class="stat-label">Current Streak</span>
+                                    <span class="stat-value" id="breathingStreak">0 days</span>
+                                </div>
+                            </div>
+
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <span class="stat-label">Total Time</span>
+                                    <span class="stat-value" id="totalBreathingTime">0 min</span>
+                                </div>
+                            </div>
+
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <i class="fas fa-sync"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <span class="stat-label">Total Sessions</span>
+                                    <span class="stat-value" id="totalSessions">0</span>
+                                </div>
+                            </div>
+
+                            <div class="stat-item">
+                                <div class="stat-icon">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <span class="stat-label">Favorite</span>
+                                    <span class="stat-value" id="favoriteTechnique">Box Breathing</span>
+                                </div>
+                            </div>
+
+                            <!-- Recent Sessions -->
+                            <div class="recent-sessions">
+                                <h4>Recent Sessions</h4>
+                                <div class="sessions-list" id="recentSessionsList">
+                                    <p class="no-sessions">No sessions yet. Start your first exercise!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Guided Tips -->
+                    <div class="breathing-tips">
+                        <h3><i class="fas fa-lightbulb"></i> Tips for Better Practice</h3>
+                        <div class="tips-grid">
+                            <div class="tip-card">
+                                <i class="fas fa-chair"></i>
+                                <h4>Sit Comfortably</h4>
+                                <p>Find a quiet space and sit with your back straight</p>
+                            </div>
+                            <div class="tip-card">
+                                <i class="fas fa-eye-slash"></i>
+                                <h4>Close Your Eyes</h4>
+                                <p>Helps you focus on your breath and reduce distractions</p>
+                            </div>
+                            <div class="tip-card">
+                                <i class="fas fa-bell-slash"></i>
+                                <h4>Minimize Distractions</h4>
+                                <p>Turn off notifications and find a quiet environment</p>
+                            </div>
+                            <div class="tip-card">
+                                <i class="fas fa-calendar-check"></i>
+                                <h4>Practice Daily</h4>
+                                <p>Consistency is key - aim for at least 5 minutes daily</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ANALYTICS PAGE -->
+            <div class="page-content" id="analyticsPage">
+                <div class="analytics-container">
+                    <div class="page-header">
+                        <h2>Advanced Analytics</h2>
+                        <p>Deep insights into your mental wellness patterns</p>
+                    </div>
+
+                    <!-- Analytics Charts Grid -->
+                    <div class="analytics-grid">
+                        <div class="chart-card">
+                            <div class="card-header">
+                                <h3 class="card-title">Monthly Stress Overview</h3>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="monthlyStressChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <div class="card-header">
+                                <h3 class="card-title">Correlations</h3>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="correlationChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI RECOMMENDATIONS PAGE -->
+            <div class="page-content" id="recommendationsPage">
+                <div class="recommendations-container">
+                    <div class="page-header">
+                        <h2>AI-Powered Recommendations</h2>
+                        <p>Personalized suggestions based on your stress patterns</p>
+                    </div>
+
+                    <div class="recommendations-grid" id="aiRecommendations">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- SETTINGS PAGE -->
+            <div class="page-content" id="settingsPage">
+                <div class="settings-container">
+                    <div class="page-header">
+                        <h2>Settings</h2>
+                        <p>Manage your account and preferences</p>
+                    </div>
+
+                    <div class="settings-grid">
+                        <!-- Profile Settings -->
+                        <div class="settings-card">
+                            <h3>Profile Information</h3>
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="settingsName" value="">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="settingsEmail" value="" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label>University</label>
+                                <input type="text" id="settingsUniversity" value="">
+                            </div>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-save"></i>
+                                Save Changes
+                            </button>
+                        </div>
+
+                        <!-- Notification Settings -->
+                        <div class="settings-card">
+                            <h3>Notifications</h3>
+                            <div class="setting-item">
+                                <label class="setting-label">
+                                    <span>Daily Assessment Reminder</span>
+                                    <input type="checkbox" class="toggle-switch" checked>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label class="setting-label">
+                                    <span>Weekly Report</span>
+                                    <input type="checkbox" class="toggle-switch" checked>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label class="setting-label">
+                                    <span>Email Notifications</span>
+                                    <input type="checkbox" class="toggle-switch">
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label class="setting-label">
+                                    <span>Breathing Exercise Reminders</span>
+                                    <input type="checkbox" class="toggle-switch" checked>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <div class="toast-content">
+            <h4 id="toastTitle">Success</h4>
+            <p id="toastMessage">Action completed</p>
+        </div>
+        <button class="toast-close" id="toastClose">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner">
+            <div class="double-bounce1"></div>
+            <div class="double-bounce2"></div>
+        </div>
+        <p>Loading...</p>
+    </div>
+
+    <script src="stress.js"></script>
+    <script src="breathing.js"></script>
+    <script src="dash.js"></script>
+    
+    <!-- Floating Theme Selector Widget -->
+    <div class="theme-widget-container" id="themeWidget">
+        <button class="theme-widget-btn" id="themeWidgetBtn" title="Choose Dashboard Theme">
+            <i class="fas fa-palette"></i>
+        </button>
+        <div class="theme-popup-card" id="themePopupCard">
+            <div class="theme-popup-header">
+                <i class="fas fa-palette"></i>
+                <span>Choose a Theme</span>
+            </div>
+            <div class="theme-presets-grid">
+                <!-- Forest -->
+                <button class="theme-preset-opt active" data-theme="forest" style="--btn-color: #10b981;">
+                    <span class="theme-color-preview">
+                        <i class="fas fa-check"></i>
+                    </span>
+                    <span class="theme-preset-name">Forest</span>
+                </button>
+                <!-- Ocean -->
+                <button class="theme-preset-opt" data-theme="ocean" style="--btn-color: #00d9ff;">
+                    <span class="theme-color-preview">
+                        <i class="fas fa-check"></i>
+                    </span>
+                    <span class="theme-preset-name">Ocean</span>
+                </button>
+                <!-- Nebula -->
+                <button class="theme-preset-opt" data-theme="nebula" style="--btn-color: #a855f7;">
+                    <span class="theme-color-preview">
+                        <i class="fas fa-check"></i>
+                    </span>
+                    <span class="theme-preset-name">Nebula</span>
+                </button>
+                <!-- Crimson -->
+                <button class="theme-preset-opt" data-theme="crimson" style="--btn-color: #f43f5e;">
+                    <span class="theme-color-preview">
+                        <i class="fas fa-check"></i>
+                    </span>
+                    <span class="theme-preset-name">Crimson</span>
+                </button>
+                <!-- Solar -->
+                <button class="theme-preset-opt" data-theme="solar" style="--btn-color: #eab308;">
+                    <span class="theme-color-preview">
+                        <i class="fas fa-check"></i>
+                    </span>
+                    <span class="theme-preset-name">Solar</span>
+                </button>
+                <!-- Arctic -->
+                <button class="theme-preset-opt" data-theme="arctic" style="--btn-color: #06b6d4;">
+                    <span class="theme-color-preview">
+                        <i class="fas fa-check"></i>
+                    </span>
+                    <span class="theme-preset-name">Arctic</span>
+                </button>
+                <!-- Ember -->
+                <button class="theme-preset-opt" data-theme="ember" style="--btn-color: #f97316;">
+                    <span class="theme-color-preview">
+                        <i class="fas fa-check"></i>
+                    </span>
+                    <span class="theme-preset-name">Ember</span>
+                </button>
+                <!-- Aurora -->
+                <button class="theme-preset-opt" data-theme="aurora" style="--btn-color: #84cc16;">
+                    <span class="theme-color-preview">
+                        <i class="fas fa-check"></i>
+                    </span>
+                    <span class="theme-preset-name">Aurora</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+<div id="cur-dot"></div>
+<div id="cur-ring"></div>
+
+<script>
+  var mx=0,my=0,rx=0,ry=0;
+  var cd=document.getElementById('cur-dot');
+  var cr=document.getElementById('cur-ring');
+  document.addEventListener('mousemove',function(e){
+    mx=e.clientX; my=e.clientY;
+    cd.style.left=mx+'px'; cd.style.top=my+'px';
+  });
+  (function ac(){
+    rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
+    cr.style.left=rx+'px'; cr.style.top=ry+'px';
+    requestAnimationFrame(ac);
+  })();
+</script>
+</body>
+</html>

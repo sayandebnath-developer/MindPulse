@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - MindPulse Student Stress Monitoring</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Login Stylesheet -->
+    <link rel="stylesheet" href="loginstyle.css">
+
+    <script>
+  // Apply saved theme immediately to prevent flash on load
+  (function () {
+    const t = localStorage.getItem('mindpulse_theme_preset');
+    if (t) document.body.classList.add(t);
+  })();
+</script>
+
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="background-animation">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <!-- Back to Home Button -->
+    <a href="index.html" class="back-home">
+        <i class="fas fa-arrow-left"></i>
+        <span>Back to Home</span>
+    </a>
+
+    <!-- Main Container -->
+    <div class="auth-container">
+        <!-- Left Side - Branding -->
+        <div class="auth-left">
+            <div class="brand-container">
+                <!-- Logo -->
+                <div class="brand-logo">
+                    <i class="fas fa-brain"></i>
+                    <h1>Mind<span>Pulse</span></h1>
+                </div>
+
+                <!-- Tagline -->
+                <p class="brand-tagline">
+                    Your Mental Wellness Journey Starts Here
+                </p>
+
+                <!-- Features List -->
+                <div class="features-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h3>Track Your Progress</h3>
+                            <p>Monitor stress levels with advanced analytics</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h3>AI-Powered Insights</h3>
+                            <p>Get personalized recommendations</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h3>100% Private & Secure</h3>
+                            <p>Your data is encrypted and protected</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <h3>15K+</h3>
+                        <p>Active Students</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>89%</h3>
+                        <p>Success Rate</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>24+</h3>
+                        <p>Universities</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Forms -->
+        <div class="auth-right">
+            <div class="form-wrapper">
+                
+                <!-- Login Form -->
+                <div class="auth-form" id="loginForm">
+                    <!-- Form Header -->
+                    <div class="form-header">
+                        <h2>Welcome Back!</h2>
+                        <p>Login to access your mental wellness dashboard</p>
+                    </div>
+
+                    <!-- Social Login -->
+                    <div class="social-login">
+                        <button class="social-btn google-btn">
+                            <i class="fab fa-google"></i>
+                            <span>Continue with Google</span>
+                        </button>
+                        <button class="social-btn facebook-btn">
+                            <i class="fab fa-facebook-f"></i>
+                            <span>Continue with Facebook</span>
+                        </button>
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="divider">
+                        <span>or login with email</span>
+                    </div>
+
+                    <!-- Login Form Fields -->
+                    <form id="loginFormSubmit">
+                        <!-- Email Input -->
+                        <div class="form-group">
+                            <label for="loginEmail">
+                                <i class="fas fa-envelope"></i>
+                                Email Address
+                            </label>
+                            <input 
+                                type="email" 
+                                id="loginEmail" 
+                                name="email" 
+                                placeholder="Enter your email"
+                                required
+                                autocomplete="email"
+                            >
+                            <span class="error-message" id="loginEmailError"></span>
+                        </div>
+
+                        <!-- Password Input -->
+                        <div class="form-group">
+                            <label for="loginPassword">
+                                <i class="fas fa-lock"></i>
+                                Password
+                            </label>
+                            <div class="password-input">
+                                <input 
+                                    type="password" 
+                                    id="loginPassword" 
+                                    name="password" 
+                                    placeholder="Enter your password"
+                                    required
+                                    autocomplete="current-password"
+                                >
+                                <button type="button" class="toggle-password" data-target="loginPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <span class="error-message" id="loginPasswordError"></span>
+                        </div>
+
+                        <!-- Remember & Forgot -->
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="rememberMe" name="remember">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Remember me</span>
+                            </label>
+                            <a href="#" class="forgot-link" id="forgotPasswordLink">
+                                Forgot Password?
+                            </a>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="submit-btn" id="loginBtn">
+                            <span class="btn-text">Login to Dashboard</span>
+                            <i class="fas fa-arrow-right btn-icon"></i>
+                        </button>
+                    </form>
+
+                    <!-- Switch to Signup -->
+                    <div class="form-footer">
+                        <p>Don't have an account? 
+                            <a href="#" class="switch-form" id="showSignup">Create Account</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Signup Form -->
+                <div class="auth-form hidden" id="signupForm">
+                    <!-- Form Header -->
+                    <div class="form-header">
+                        <h2>Create Account</h2>
+                        <p>Join thousands of students monitoring their mental health</p>
+                    </div>
+
+                    <!-- Social Signup -->
+                    <div class="social-login">
+                        <button class="social-btn google-btn">
+                            <i class="fab fa-google"></i>
+                            <span>Sign up with Google</span>
+                        </button>
+                        <button class="social-btn facebook-btn">
+                            <i class="fab fa-facebook-f"></i>
+                            <span>Sign up with Facebook</span>
+                        </button>
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="divider">
+                        <span>or sign up with email</span>
+                    </div>
+
+                    <!-- Signup Form Fields -->
+                    <form id="signupFormSubmit">
+                        <!-- Full Name Input -->
+                        <div class="form-group">
+                            <label for="signupName">
+                                <i class="fas fa-user"></i>
+                                Full Name
+                            </label>
+                            <input 
+                                type="text" 
+                                id="signupName" 
+                                name="name" 
+                                placeholder="Enter your full name"
+                                required
+                                autocomplete="name"
+                            >
+                            <span class="error-message" id="signupNameError"></span>
+                        </div>
+
+                        <!-- Email Input -->
+                        <div class="form-group">
+                            <label for="signupEmail">
+                                <i class="fas fa-envelope"></i>
+                                Email Address
+                            </label>
+                            <input 
+                                type="email" 
+                                id="signupEmail" 
+                                name="email" 
+                                placeholder="Enter your email"
+                                required
+                                autocomplete="email"
+                            >
+                            <span class="error-message" id="signupEmailError"></span>
+                        </div>
+
+                        <!-- University Input -->
+                        <div class="form-group">
+                            <label for="signupUniversity">
+                                <i class="fas fa-graduation-cap"></i>
+                                University/College
+                            </label>
+                            <input 
+                                type="text" 
+                                id="signupUniversity" 
+                                name="university" 
+                                placeholder="Enter your university name"
+                                required
+                            >
+                            <span class="error-message" id="signupUniversityError"></span>
+                        </div>
+
+                        <!-- Password Input -->
+                        <div class="form-group">
+                            <label for="signupPassword">
+                                <i class="fas fa-lock"></i>
+                                Password
+                            </label>
+                            <div class="password-input">
+                                <input 
+                                    type="password" 
+                                    id="signupPassword" 
+                                    name="password" 
+                                    placeholder="Create a strong password"
+                                    required
+                                    autocomplete="new-password"
+                                >
+                                <button type="button" class="toggle-password" data-target="signupPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <!-- Password Strength Indicator -->
+                            <div class="password-strength" id="passwordStrength">
+                                <div class="strength-bars">
+                                    <span class="bar"></span>
+                                    <span class="bar"></span>
+                                    <span class="bar"></span>
+                                    <span class="bar"></span>
+                                </div>
+                                <span class="strength-text">Password Strength</span>
+                            </div>
+                            <span class="error-message" id="signupPasswordError"></span>
+                        </div>
+
+                        <!-- Confirm Password Input -->
+                        <div class="form-group">
+                            <label for="signupConfirmPassword">
+                                <i class="fas fa-lock"></i>
+                                Confirm Password
+                            </label>
+                            <div class="password-input">
+                                <input 
+                                    type="password" 
+                                    id="signupConfirmPassword" 
+                                    name="confirmPassword" 
+                                    placeholder="Re-enter your password"
+                                    required
+                                    autocomplete="new-password"
+                                >
+                                <button type="button" class="toggle-password" data-target="signupConfirmPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <span class="error-message" id="signupConfirmPasswordError"></span>
+                        </div>
+
+                        <!-- Terms & Conditions -->
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="agreeTerms" name="terms" required>
+                                <span class="checkmark"></span>
+                                <span class="label-text">
+                                    I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a>
+                                </span>
+                            </label>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="submit-btn" id="signupBtn">
+                            <span class="btn-text">Create My Account</span>
+                            <i class="fas fa-arrow-right btn-icon"></i>
+                        </button>
+                    </form>
+
+                    <!-- Switch to Login -->
+                    <div class="form-footer">
+                        <p>Already have an account? 
+                            <a href="#" class="switch-form" id="showLogin">Login Here</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Forgot Password Form -->
+                <div class="auth-form hidden" id="forgotPasswordForm">
+                    <!-- Form Header -->
+                    <div class="form-header">
+                        <h2>Reset Password</h2>
+                        <p>Enter your email to receive a password reset link</p>
+                    </div>
+
+                    <!-- Forgot Password Fields -->
+                    <form id="forgotPasswordFormSubmit">
+                        <!-- Email Input -->
+                        <div class="form-group">
+                            <label for="forgotEmail">
+                                <i class="fas fa-envelope"></i>
+                                Email Address
+                            </label>
+                            <input 
+                                type="email" 
+                                id="forgotEmail" 
+                                name="email" 
+                                placeholder="Enter your registered email"
+                                required
+                            >
+                            <span class="error-message" id="forgotEmailError"></span>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="submit-btn" id="resetBtn">
+                            <span class="btn-text">Send Reset Link</span>
+                            <i class="fas fa-paper-plane btn-icon"></i>
+                        </button>
+                    </form>
+
+                    <!-- Back to Login -->
+                    <div class="form-footer">
+                        <p>Remember your password? 
+                            <a href="#" class="switch-form" id="backToLogin">Back to Login</a>
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <div class="toast-content">
+            <h4 id="toastTitle">Success</h4>
+            <p id="toastMessage">Action completed successfully</p>
+        </div>
+        <button class="toast-close" id="toastClose">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner">
+            <div class="double-bounce1"></div>
+            <div class="double-bounce2"></div>
+        </div>
+        <p>Processing...</p>
+    </div>
+
+    <!-- Authentication JavaScript -->
+    <script src="auth.js"></script>
+
+<!-- Custom Cursor -->
+<div id="cur-dot"></div>
+<div id="cur-ring"></div>
+
+<script>
+  var mx=0,my=0,rx=0,ry=0;
+  var cd=document.getElementById('cur-dot');
+  var cr=document.getElementById('cur-ring');
+  document.addEventListener('mousemove',function(e){
+    mx=e.clientX; my=e.clientY;
+    cd.style.left=mx+'px'; cd.style.top=my+'px';
+  });
+  (function ac(){
+    rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
+    cr.style.left=rx+'px'; cr.style.top=ry+'px';
+    requestAnimationFrame(ac);
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindPulse - Student Stress Monitoring System</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+  // Apply saved theme immediately to prevent flash on load
+  (function () {
+    const t = localStorage.getItem('mindpulse_theme_preset');
+    if (t) document.body.classList.add(t);
+  })();
+</script>
+
+</head>
+<body>
+    
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="loader">
+            <div class="brain-loader">
+                <i class="fas fa-brain"></i>
+            </div>
+            <p>Loading MindPulse...</p>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <!-- Logo -->
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <span>Mind<strong>Pulse</strong></span>
+            </div>
+
+            <!-- Nav Links -->
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+
+            <!-- CTA Buttons -->
+            <div class="nav-cta">
+                <a href="dashboard.html" class="btn-dashboard">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </a>
+                <a href="login.html" class="btn-login">
+                    <i class="fas fa-user"></i> Login
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <!-- Animated Background -->
+        <div class="hero-background">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-heart-pulse"></i>
+                    <span>Your Mental Wellness Companion</span>
+                </div>
+                
+                <h1 class="hero-title">
+                    Monitor Your <span class="gradient-text">Mental Health</span><br>
+                    One Step at a Time
+                </h1>
+                
+                <p class="hero-subtitle">
+                    AI-powered stress monitoring system designed specifically for students. 
+                    Track your mood, sleep, and academic pressure with intelligent insights.
+                </p>
+
+                <div class="hero-cta">
+                    <a href="#assessment" class="btn btn-primary">
+                        <i class="fas fa-clipboard-check"></i>
+                        Start Free Assessment
+                    </a>
+                    <button onclick="openDemoModal()" class="btn btn-secondary">
+                        <i class="fas fa-play-circle"></i>
+                        Watch Demo
+                    </button>
+                </div>
+
+                <!-- Stats Counter -->
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3 class="stat-number" data-target="5" data-suffix="+">0</h3>
+                        <p>Core Features</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3 class="stat-number" data-target="24" data-suffix="" data-label="24/7">0</h3>
+                        <p>Stress Monitoring</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3 class="stat-number" data-target="100" data-suffix="%" data-label="Real-time">0</h3>
+                        <p>Stress Analysis</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Illustration -->
+            <div class="hero-illustration">
+                <div class="floating-card card-1">
+                    <i class="fas fa-brain"></i>
+                    <h4>Mental Health</h4>
+                    <div class="card-progress">
+                        <div class="progress-bar" style="width: 85%"></div>
+                    </div>
+                    <p>85% Good</p>
+                </div>
+                
+                <div class="floating-card card-2">
+                    <i class="fas fa-moon"></i>
+                    <h4>Sleep Quality</h4>
+                    <div class="card-progress">
+                        <div class="progress-bar" style="width: 72%"></div>
+                    </div>
+                    <p>7.2 hrs avg</p>
+                </div>
+                
+                <div class="floating-card card-3">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Stress Level</h4>
+                    <div class="card-progress">
+                        <div class="progress-bar low" style="width: 35%"></div>
+                    </div>
+                    <p>Low Risk</p>
+                </div>
+
+                <!-- Main Dashboard Preview -->
+                <div class="dashboard-preview">
+                    <div class="preview-header">
+                        <span class="preview-dot"></span>
+                        <span class="preview-dot"></span>
+                        <span class="preview-dot"></span>
+                    </div>
+                    <div class="preview-content">
+                        <div class="preview-chart">
+                            <canvas id="previewChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <p>Scroll to explore</p>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <!-- Section Header -->
+            <div class="section-header">
+                <span class="section-label">Core Features</span>
+                <h2 class="section-title">
+                    Everything You Need to<br>
+                    <span class="gradient-text">Monitor Your Wellbeing</span>
+                </h2>
+                <p class="section-subtitle">
+                    Advanced tools powered by AI to help you understand and manage stress effectively
+                </p>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="features-grid">
+                <!-- Feature Card 1 -->
+                <div class="feature-card" data-reveal>
+                    <div class="feature-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h3>Stress Assessment</h3>
+                    <p>
+                        Complete scientifically-backed questionnaires to measure your current stress levels 
+                        and get personalized insights.
+                    </p>
+                    <a href="login.html" class="feature-link">
+                        Learn More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Feature Card 2 -->
+                <div class="feature-card" data-reveal>
+                    <div class="feature-icon">
+                        <i class="fas fa-smile"></i>
+                    </div>
+                    <h3>Mood Tracking</h3>
+                    <p>
+                        Log your daily emotions and moods. Visualize patterns over time to understand 
+                        what affects your mental state.
+                    </p>
+                    <a href="login.html" class="feature-link">
+                        Learn More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Feature Card 3 -->
+                <div class="feature-card" data-reveal>
+                    <div class="feature-icon">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <h3>Sleep Analysis</h3>
+                    <p>
+                        Track sleep duration and quality. Get recommendations to improve your sleep 
+                        hygiene and recovery.
+                    </p>
+                    <a href="login.html" class="feature-link">
+                        Learn More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Feature Card 4 -->
+                <div class="feature-card" data-reveal>
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Academic Pressure Monitor</h3>
+                    <p>
+                        Track assignment deadlines, exam schedules, and workload to prevent burnout 
+                        and manage time better.
+                    </p>
+                    <a href="login.html" class="feature-link">
+                        Learn More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Feature Card 5 -->
+                <div class="feature-card" data-reveal>
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h3>Visual Analytics</h3>
+                    <p>
+                        Beautiful charts and graphs that help you understand your stress patterns, 
+                        trends, and improvements.
+                    </p>
+                    <a href="login.html" class="feature-link">
+                        Learn More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Feature Card 6 -->
+                <div class="feature-card" data-reveal>
+                    <div class="feature-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>AI Recommendations</h3>
+                    <p>
+                        Get intelligent, personalized suggestions for stress relief activities, 
+                        coping strategies, and wellness tips.
+                    </p>
+                    <a href="login.html" class="feature-link">
+                        Learn More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <!-- About Image -->
+                <div class="about-image" data-reveal>
+                    <div class="about-image-wrapper">
+                        <div class="image-card">
+                            <i class="fas fa-brain fa-5x"></i>
+                        </div>
+                        <div class="floating-badge badge-1">
+                            <i class="fas fa-check-circle"></i>
+                            <span>24/7 Monitoring</span>
+                        </div>
+                        <div class="floating-badge badge-2">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>100% Private</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- About Text -->
+                <div class="about-text" data-reveal>
+                    <span class="section-label">About MindPulse</span>
+                    <h2 class="section-title">
+                        Built for Students,<br>
+                        <span class="gradient-text">By Researchers</span>
+                    </h2>
+                    <p class="about-description">
+                        MindPulse is a comprehensive mental health monitoring platform designed specifically 
+                        for college and university students. We understand the unique pressures of academic life.
+                    </p>
+                    
+                    <div class="about-features">
+                        <div class="about-feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Evidence-Based Approach</h4>
+                                <p>Built on psychological research and validated stress assessment models</p>
+                            </div>
+                        </div>
+                        <div class="about-feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Privacy First</h4>
+                                <p>Your data is encrypted and never shared with third parties</p>
+                            </div>
+                        </div>
+                        <div class="about-feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Real-time Insights</h4>
+                                <p>Get instant feedback and actionable recommendations</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#contact" class="btn btn-primary">
+                        Get Started Today <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <!-- Section Header -->
+            <div class="section-header">
+                <span class="section-label">Simple Process</span>
+                <h2 class="section-title">
+                    How <span class="gradient-text">MindPulse</span> Works
+                </h2>
+                <p class="section-subtitle">
+                    Three simple steps to start your mental wellness journey
+                </p>
+            </div>
+
+            <!-- Steps -->
+            <div class="steps-container">
+                <div class="step" data-reveal>
+                    <div class="step-number">01</div>
+                    <div class="step-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3>Create Your Account</h3>
+                    <p>
+                        Sign up in seconds with your email. Set up your profile with basic information 
+                        about your academic schedule and preferences.
+                    </p>
+                </div>
+
+                <div class="step-connector"></div>
+
+                <div class="step" data-reveal>
+                    <div class="step-number">02</div>
+                    <div class="step-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h3>Complete Assessment</h3>
+                    <p>
+                        Take our comprehensive stress assessment. Answer questions about your sleep, 
+                        mood, academic pressure, and lifestyle habits.
+                    </p>
+                </div>
+
+                <div class="step-connector"></div>
+
+                <div class="step" data-reveal>
+                    <div class="step-number">03</div>
+                    <div class="step-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Track & Improve</h3>
+                    <p>
+                        View your personalized dashboard with insights, trends, and AI-powered 
+                        recommendations to improve your mental wellbeing.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Success Stories</span>
+                <h2 class="section-title">
+                    What <span class="gradient-text">Students Say</span>
+                </h2>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card" data-reveal>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "MindPulse helped me understand my stress patterns during exam season. 
+                        The sleep tracking feature was a game-changer!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Computer Science, MIT</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card" data-reveal>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "The AI recommendations are spot-on. It suggested breathing exercises 
+                        right when I needed them most. Incredible tool!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Raj Patel</h4>
+                            <p>MBA Student, Stanford</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card" data-reveal>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "I wish I had this during my freshman year. The mood tracking helps me 
+                        identify triggers and make better decisions about my mental health."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Emily Chen</h4>
+                            <p>Psychology Major, Harvard</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content" data-reveal>
+                <h2>Ready to Take Control of Your Mental Health?</h2>
+                <p>Join thousands of students already using MindPulse to monitor and improve their wellbeing</p>
+                <div class="cta-buttons">
+                    <a href="login.html" class="btn btn-primary btn-large">
+                        <i class="fas fa-rocket"></i>
+                        Get Started Free
+                    </a>
+                    <a href="#contact" class="btn btn-secondary btn-large">
+                        <i class="fas fa-envelope"></i>
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Get in Touch</span>
+                <h2 class="section-title">
+                    Contact <span class="gradient-text">Us</span>
+                </h2>
+            </div>
+
+            <div class="contact-container">
+                <!-- Contact Form -->
+                <div class="contact-form-wrapper" data-reveal>
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-paper-plane"></i>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="contact-info" data-reveal>
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>support@MindPulse.edu</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+1 (555) 123-4567 <small style="opacity:0.5">(Demo)</small></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4>Address</h4>
+                            <p>123 University Ave <small style="opacity:0.5">(Demo)</small></p>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <h4>Follow Us</h4>
+                        <div class="social-icons">
+                            <a href="#contact"><i class="fab fa-facebook"></i></a>
+                            <a href="#contact"><i class="fab fa-twitter"></i></a>
+                            <a href="#contact"><i class="fab fa-instagram"></i></a>
+                            <a href="#contact"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Footer Brand -->
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-brain"></i>
+                        <span>Mind<strong>Pulse</strong></span>
+                    </div>
+                    <p>
+                        Empowering students to take control of their mental health 
+                        through intelligent monitoring and personalized insights.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#contact"><i class="fab fa-facebook"></i></a>
+                        <a href="#contact"><i class="fab fa-twitter"></i></a>
+                        <a href="#contact"><i class="fab fa-instagram"></i></a>
+                        <a href="#contact"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#features">Documentation</a></li>
+                        <li><a href="#about">Blog</a></li>
+                        <li><a href="#how-it-works">FAQs</a></li>
+                        <li><a href="#contact">Support</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#about">Privacy Policy</a></li>
+                        <li><a href="#about">Terms of Service</a></li>
+                        <li><a href="#about">Cookie Policy</a></li>
+                        <li><a href="#about">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 MindPulse. All rights reserved. Made with <i class="fas fa-heart"></i> for students.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Success!</span>
+    </div>
+
+    <!-- Chart.js for preview chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Main JavaScript -->
+    <script src="script.js"></script>
+
+    <!-- Demo Modal -->
+<div id="demoModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:9999; align-items:center; justify-content:center;">
+    <div style="background:#1e1e2e; border-radius:16px; padding:2rem; max-width:520px; width:90%; text-align:center; position:relative;">
+        <button onclick="closeDemoModal()" style="position:absolute; top:1rem; right:1rem; background:none; border:none; color:#fff; font-size:1.5rem; cursor:pointer;">&times;</button>
+        <i class="fas fa-brain" style="font-size:3rem; color:#00d9ff; margin-bottom:1rem;"></i>
+        <h2 style="color:#fff; margin-bottom:0.5rem;">MindPulse in Action</h2>
+        <p style="color:#94a3b8; margin-bottom:1.5rem;">Here's what you can do after signing up:</p>
+        <div style="text-align:left; display:flex; flex-direction:column; gap:0.75rem; margin-bottom:1.5rem;">
+            <div style="display:flex; align-items:center; gap:0.75rem; color:#e2e8f0;">
+                <i class="fas fa-check-circle" style="color:#10b981;"></i> Complete a stress assessment in under 2 minutes
+            </div>
+            <div style="display:flex; align-items:center; gap:0.75rem; color:#e2e8f0;">
+                <i class="fas fa-check-circle" style="color:#10b981;"></i> View your personalized stress score on the dashboard
+            </div>
+            <div style="display:flex; align-items:center; gap:0.75rem; color:#e2e8f0;">
+                <i class="fas fa-check-circle" style="color:#10b981;"></i> Track mood and sleep patterns over time
+            </div>
+            <div style="display:flex; align-items:center; gap:0.75rem; color:#e2e8f0;">
+                <i class="fas fa-check-circle" style="color:#10b981;"></i> Practice guided breathing exercises
+            </div>
+            <div style="display:flex; align-items:center; gap:0.75rem; color:#e2e8f0;">
+                <i class="fas fa-check-circle" style="color:#10b981;"></i> Get AI-powered wellness recommendations
+            </div>
+        </div>
+        <a href="login.html" class="btn btn-primary" style="display:inline-block;">
+            <i class="fas fa-rocket"></i> Try It Now
+        </a>
+    </div>
+</div>
+
+<!-- Custom Cursor -->
+<div id="cur-dot"></div>
+<div id="cur-ring"></div>
+
+<!-- Theme Palette Widget -->
+<div class="theme-widget-container" id="themeWidget">
+    <button class="theme-widget-btn" id="themeWidgetBtn" title="Choose Theme">
+        <i class="fas fa-palette"></i>
+    </button>
+    <div class="theme-popup-card" id="themePopup">
+        <div class="theme-popup-header">
+            <i class="fas fa-palette"></i> Choose a Theme
+        </div>
+        <div class="theme-presets-grid">
+            <button class="theme-preset-opt" data-theme="theme-forest">
+                <div class="theme-color-preview" style="--btn-color:#10b981"><i class="fas fa-check"></i></div>
+                <span class="theme-preset-name">Forest</span>
+            </button>
+            <button class="theme-preset-opt" data-theme="theme-ocean">
+                <div class="theme-color-preview" style="--btn-color:#00d9ff"><i class="fas fa-check"></i></div>
+                <span class="theme-preset-name">Ocean</span>
+            </button>
+            <button class="theme-preset-opt" data-theme="theme-nebula">
+                <div class="theme-color-preview" style="--btn-color:#c084fc"><i class="fas fa-check"></i></div>
+                <span class="theme-preset-name">Nebula</span>
+            </button>
+            <button class="theme-preset-opt" data-theme="theme-crimson">
+                <div class="theme-color-preview" style="--btn-color:#f43f5e"><i class="fas fa-check"></i></div>
+                <span class="theme-preset-name">Crimson</span>
+            </button>
+            <button class="theme-preset-opt" data-theme="theme-solar">
+                <div class="theme-color-preview" style="--btn-color:#eab308"><i class="fas fa-check"></i></div>
+                <span class="theme-preset-name">Solar</span>
+            </button>
+            <button class="theme-preset-opt" data-theme="theme-arctic">
+                <div class="theme-color-preview" style="--btn-color:#06b6d4"><i class="fas fa-check"></i></div>
+                <span class="theme-preset-name">Arctic</span>
+            </button>
+            <button class="theme-preset-opt" data-theme="theme-ember">
+                <div class="theme-color-preview" style="--btn-color:#f97316"><i class="fas fa-check"></i></div>
+                <span class="theme-preset-name">Ember</span>
+            </button>
+            <button class="theme-preset-opt" data-theme="theme-aurora">
+                <div class="theme-color-preview" style="--btn-color:#84cc16"><i class="fas fa-check"></i></div>
+                <span class="theme-preset-name">Aurora</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+// ── Cursor ──
+var mx=0,my=0,rx=0,ry=0;
+var cd=document.getElementById('cur-dot');
+var cr=document.getElementById('cur-ring');
+document.addEventListener('mousemove',function(e){
+    mx=e.clientX; my=e.clientY;
+    cd.style.left=mx+'px'; cd.style.top=my+'px';
+});
+(function ac(){
+    rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
+    cr.style.left=rx+'px'; cr.style.top=ry+'px';
+    requestAnimationFrame(ac);
+})();
+
+// ── Theme ──
+(function(){
+    var THEMES=['theme-forest','theme-ocean','theme-nebula','theme-crimson',
+                'theme-solar','theme-arctic','theme-ember','theme-aurora'];
+
+    // Apply saved theme immediately
+    var saved = localStorage.getItem('mindpulse_theme');
+    if(saved){ document.body.classList.add(saved); }
+
+    var btn    = document.getElementById('themeWidgetBtn');
+    var popup  = document.getElementById('themePopup');
+    var opts   = document.querySelectorAll('.theme-preset-opt');
+
+    // Mark active preset
+    if(saved){
+        var activeOpt = document.querySelector('[data-theme="'+saved+'"]');
+        if(activeOpt) activeOpt.classList.add('active');
+    }
+
+    // Toggle popup
+    btn.addEventListener('click',function(e){
+        e.stopPropagation();
+        popup.classList.toggle('show');
+    });
+
+    // Close on outside click
+    document.addEventListener('click',function(e){
+        if(!e.target.closest('#themeWidget')) popup.classList.remove('show');
+    });
+
+    // Apply theme on click
+    opts.forEach(function(opt){
+        opt.addEventListener('click',function(){
+            var theme = this.getAttribute('data-theme');
+
+            // Remove all themes
+            THEMES.forEach(function(t){ document.body.classList.remove(t); });
+
+            // Apply selected
+            document.body.classList.add(theme);
+
+            // Save
+            localStorage.setItem('mindpulse_theme', theme);
+
+            // Update active dot
+            opts.forEach(function(o){ o.classList.remove('active'); });
+            this.classList.add('active');
+
+            popup.classList.remove('show');
+        });
+    });
+})();
+</script>
+
+</body>
+</html>
